@@ -46,8 +46,9 @@ function removeBook(id) {
   return true;
 }
 
+var bookList = document.getElementById("book-list");
+
 function displayBooks() {
-  var bookList = document.getElementById("bookList");
   for (const book of myLibrary) {
     var div = document.createElement("div");
     div.innerHTML = `
@@ -62,29 +63,27 @@ function displayBooks() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", displayBooks)
+document.addEventListener("DOMContentLoaded", displayBooks);
 
+function visualUpdateList() {
+  bookList.replaceChildren();  
+  displayBooks();
+}
 
-// -------------------- TEMPORARY TEST ONLY BEGIN ---------------------
-addBook({
-  "title": "test1",
-  "author": "test guy1",
-  "pages": 235,
-  "read": true
-});
+var addBookForm = document.getElementById("new-book-form");
+addBookForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-addBook({
-  "title": "test2",
-  "author": "test guy2",
-  "pages": 325,
-  "read": false
-});
+  const formData = new FormData(event.target);
 
-addBook({
-  "title": "test3",
-  "author": "test guy3",
-  "pages": 523,
-  "read": true
-});
+  const formObj = Object.fromEntries(formData.entries());
 
-// -------------------- TEMPORARY TEST ONLY END ---------------------
+  addBook(formObj);
+
+  var popup = document.getElementById("new-book-popup");
+  popup.togglePopover();
+
+  event.target.reset();
+
+  visualUpdateList();
+})

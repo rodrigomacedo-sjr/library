@@ -10,7 +10,26 @@
   <h1>
       Library App
   </h1> 
-  <div id="bookList"></div>
+  <button popovertarget="new-book-popup">New book</button>
+
+  <dialog id="new-book-popup" popover>
+    <form id="new-book-form">
+      <label for="title">Title</label>
+      <input type="text" name="title">
+
+      <label for="author">Author</label>
+      <input type="text" name="author">
+
+      <label for="pages">N* of pages</label>
+      <input type="text" name="pages">
+
+      <label for="read">Read</label>
+      <input type="checkbox" name="read">
+
+      <input type="submit" value="Submit">
+    </form>
+  </dialog>
+  <div id="book-list"></div>
     <script src="script.js" defer></script>
   </body>
 </html>
