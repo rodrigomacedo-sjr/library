@@ -45,3 +45,46 @@ function removeBook(id) {
 
   return true;
 }
+
+function displayBooks() {
+  var bookList = document.getElementById("bookList");
+  for (const book of myLibrary) {
+    var div = document.createElement("div");
+    div.innerHTML = `
+      <div id=${book.id}>
+        <h2>Title: ${book.title}</h2>
+        <h3>Author: ${book.author}</h2>
+        <h4>${book.pages} pages</h4>
+        <h5>Read: ${book.read ? "Yes" : "No"}</h5>
+      </div>
+    `;
+    bookList.appendChild(div);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", displayBooks)
+
+
+// -------------------- TEMPORARY TEST ONLY BEGIN ---------------------
+addBook({
+  "title": "test1",
+  "author": "test guy1",
+  "pages": 235,
+  "read": true
+});
+
+addBook({
+  "title": "test2",
+  "author": "test guy2",
+  "pages": 325,
+  "read": false
+});
+
+addBook({
+  "title": "test3",
+  "author": "test guy3",
+  "pages": 523,
+  "read": true
+});
+
+// -------------------- TEMPORARY TEST ONLY END ---------------------
