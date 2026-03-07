@@ -8,24 +8,22 @@ function Book(title, author, pages, read) {
   this.title = title;
   this.author = author;
   this.pages = pages;
-  this.read = read;
+  this.read = Boolean(read);
 }
 
-function addBook(book) {
-  myLibrary.push(book);
-}
-
-function updateBook(id, updated) {
+function toggleReadStatus(id) {
   for (const book of myLibrary) {
     if (book.id === id) {
-      book.title = updated.title;
-      book.author = updated.author;
-      book.pages = updated.pages;
-      book.read = updated.read;
+      book.read = !book.read;
       return true;
     }
   }
   return false;
+}
+
+function addBook(data) {
+  const book = new Book(data.title, data.author, data.pages, data.read);
+  myLibrary.push(book);
 }
 
 function removeBook(id) {
@@ -52,11 +50,12 @@ function displayBooks() {
   for (const book of myLibrary) {
     var div = document.createElement("div");
     div.innerHTML = `
-      <div class="book-card" id=${book.id}>
+      <div class="book-card" id=${book.id} data-id=${book.id}>
         <h2>Title: ${book.title}</h2>
         <h3>Author: ${book.author}</h2>
         <h4>${book.pages} pages</h4>
         <h5>Read: ${book.read ? "Yes" : "No"}</h5>
+          <button class="toggle-read-button">Read?</button>
           <button class="delete-button">Delete</button>
       </div>
     `;
@@ -67,7 +66,7 @@ function displayBooks() {
 document.addEventListener("DOMContentLoaded", displayBooks);
 
 function visualUpdateList() {
-  bookList.replaceChildren();  
+  bookList.replaceChildren();
   displayBooks();
 }
 
@@ -87,22 +86,28 @@ addBookForm.addEventListener("submit", (event) => {
   event.target.reset();
 
   visualUpdateList();
-})
-
-function removeBook(id) {
-  var thisDiv = document.getElementById(id);
-  thisDiv.remove();
-}
+});
 
 bookList.addEventListener("click", (event) => {
-  console.log(event.target);
-  console.log(event.target.matches(".delete-button"));
   if (!event.target.matches(".delete-button")) {
     return;
   }
 
   const card = event.target.closest(".book-card");
-  console.log(card);
 
-  card.remove();
-})
+  removeBook(card.dataset.id);
+
+  visualUpdateList();
+});
+
+bookList.addEventListener("click", (event) => {
+  if (!event.target.matches(".toggle-read-button")) {
+    return;
+  }
+
+  const card = event.target.closest(".book-card");
+
+  toggleReadStatus(card.dataset.id);
+
+  visualUpdateList();
+});
