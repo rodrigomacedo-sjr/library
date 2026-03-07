@@ -52,11 +52,12 @@ function displayBooks() {
   for (const book of myLibrary) {
     var div = document.createElement("div");
     div.innerHTML = `
-      <div id=${book.id}>
+      <div class="book-card" id=${book.id}>
         <h2>Title: ${book.title}</h2>
         <h3>Author: ${book.author}</h2>
         <h4>${book.pages} pages</h4>
         <h5>Read: ${book.read ? "Yes" : "No"}</h5>
+          <button class="delete-button">Delete</button>
       </div>
     `;
     bookList.appendChild(div);
@@ -86,4 +87,22 @@ addBookForm.addEventListener("submit", (event) => {
   event.target.reset();
 
   visualUpdateList();
+})
+
+function removeBook(id) {
+  var thisDiv = document.getElementById(id);
+  thisDiv.remove();
+}
+
+bookList.addEventListener("click", (event) => {
+  console.log(event.target);
+  console.log(event.target.matches(".delete-button"));
+  if (!event.target.matches(".delete-button")) {
+    return;
+  }
+
+  const card = event.target.closest(".book-card");
+  console.log(card);
+
+  card.remove();
 })
