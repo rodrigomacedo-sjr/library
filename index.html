@@ -1,35 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
-    <link href="css/style.css" rel="stylesheet">
-  </head>
-  <body>
-  <h1>
-      Library App
-  </h1> 
-  <button popovertarget="new-book-popup">New book</button>
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+  <h1>Library App</h1>
+  <div id="page-body">
+    <div id="book-list"></div>
+    <button popovertarget="new-book-popup" id="new-book-button">
+      + new book
+    </button>
+  </div>
   <dialog id="new-book-popup" popover>
     <form id="new-book-form">
       <label for="title">Title</label>
-      <input type="text" name="title">
+      <input type="text" name="title" />
 
       <label for="author">Author</label>
-      <input type="text" name="author">
+      <input type="text" name="author" />
 
       <label for="pages">N* of pages</label>
-      <input type="text" name="pages">
+      <input type="text" name="pages" />
 
-      <label for="read">Read</label>
-      <input type="checkbox" name="read">
+      <div class="check">
+        <label for="read">Read</label>
+        <input type="checkbox" name="read" />
+      </div>
 
-      <input type="submit" value="Submit">
+      <input class="submit-button" type="submit" value="Submit" />
     </form>
   </dialog>
-  <div id="book-list"></div>
-    <script src="script.js" defer></script>
-  </body>
+  <script src="script.js" defer></script>
+</body>
+
 </html>

@@ -51,12 +51,19 @@ function displayBooks() {
     var div = document.createElement("div");
     div.innerHTML = `
       <div class="book-card" id=${book.id} data-id=${book.id}>
-        <h2>Title: ${book.title}</h2>
-        <h3>Author: ${book.author}</h2>
+        <div class="split">
+          <h2>${book.title}</h2>
+
+          <button class="card-button delete-button">♻</button>
+        </div>
+        <h3>by ${book.author}</h2>
         <h4>${book.pages} pages</h4>
-        <h5>Read: ${book.read ? "Yes" : "No"}</h5>
-          <button class="toggle-read-button">Read?</button>
-          <button class="delete-button">Delete</button>
+        <div class="check">
+            <h3>${book.read ? "Read" : "Not Read"}</h5>
+          <button class="${book.read ? "read" : "not-read"} card-button toggle-read-button">
+                ${book.read ? "✓" : "✘"}
+          </button>
+        </div>
       </div>
     `;
     bookList.appendChild(div);
@@ -111,3 +118,18 @@ bookList.addEventListener("click", (event) => {
 
   visualUpdateList();
 });
+
+const samples = [
+  { title: "The Hobbit", author: "J.R.R. Tolkien", pages: 310, read: true },
+  { title: "1984", author: "George Orwell", pages: 328, read: true },
+  { title: "The Alchemist", author: "Paulo Coelho", pages: 208, read: true },
+  { title: "Dune", author: "Frank Herbert", pages: 412, read: false },
+  { title: "Meditations", author: "Marcus Aurelius", pages: 254, read: true },
+  { title: "The Shining", author: "Stephen King", pages: 447, read: false },
+  { title: "Neuromancer", author: "William Gibson", pages: 271, read: true },
+  { title: "Sapiens", author: "Yuval Noah Harari", pages: 443, read: true },
+  { title: "Foundation", author: "Isaac Asimov", pages: 255, read: false },
+  { title: "Steve Jobs", author: "Walter Isaacson", pages: 656, read: false },
+];
+
+samples.forEach((data) => addBook(data));
