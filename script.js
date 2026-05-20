@@ -90,6 +90,39 @@ class Render {
     addBookForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
+      const form = event.target;
+      const inputs = {};
+      inputs["title"] = form.querySelector("#title");
+      inputs["author"] = form.querySelector("#author");
+      inputs["pages"] = form.querySelector("#pages");
+      inputs["read"] = form.querySelector("#read");
+
+      for (const input in inputs) {
+        inputs[input].setCustomValidity("");
+      }
+
+      if (inputs["pages"].value < 0) {
+        inputs["pages"].setCustomValidity(
+          "book needs to have at least 1 page!!",
+        );
+      }
+
+      if (inputs["author"].value.toLowerCase() == "JK Rowling".toLowerCase()) {
+        inputs["author"].setCustomValidity(
+          "tell me an author that doesn't suck!!",
+        );
+      }
+
+      if (!form.checkValidity()) {
+        console.log("this s*** is NOT valid");
+        for (const input in inputs) {
+          if (!inputs[input].validity.valid) {
+            console.log(inputs[input].validationMessage);
+          }
+        }
+        return;
+      }
+
       const formData = new FormData(event.target);
 
       const formObj = Object.fromEntries(formData.entries());
