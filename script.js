@@ -114,12 +114,13 @@ class Render {
       }
 
       if (!form.checkValidity()) {
-        console.log("this s*** is NOT valid");
+        let errormsg = "this s*** is NOT valid!\n";
         for (const input in inputs) {
           if (!inputs[input].validity.valid) {
-            console.log(inputs[input].validationMessage);
+            errormsg += inputs[input].validationMessage + "\n";
           }
         }
+        alert(errormsg);
         return;
       }
 
